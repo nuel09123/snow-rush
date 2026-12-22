@@ -1,0 +1,2959 @@
+@font-face {
+  font-family: Sport;
+  font-weight: 700;
+  src: url(../assets/fonts/barlow-condensed-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: Race;
+  font-weight: 900;
+  font-style: italic;
+  src: url(../assets/fonts/barlow-condensed-latin-900-italic.woff2);
+}
+@font-face {
+  font-family: Base;
+  font-weight: 700;
+  src: url(../assets/fonts/nunito-sans-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: Base;
+  font-weight: 900;
+  src: url(../assets/fonts/nunito-sans-latin-900-normal.woff2);
+}
+:root {
+  --ink: #06182c;
+  --hot: #ff501e;
+  --side: clamp(22px, 4.5vw, 90px);
+  --pad: clamp(20px, 3.5vh, 52px);
+  --head: clamp(42px, 5.9vh, 65px);
+  --left: max(var(--side), 6.8vw);
+  --thin: 1px solid #effaff54;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+html,
+main {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  margin: 0;
+  background: var(--ink);
+  color: #fff;
+  font:
+    700 16px/1.4 Base,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+button,
+a {
+  cursor: pointer;
+  color: inherit;
+  touch-action: manipulation;
+}
+button {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    filter 0.15s;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffdd69;
+  outline-offset: 4px;
+}
+button:active:enabled {
+  filter: brightness(0.85);
+}
+button:disabled {
+  cursor: default;
+}
+svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+  fill: currentColor;
+  flex: none;
+}
+.stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+#backdrop,
+canvas,
+#home,
+#loading,
+#run,
+#shade,
+#shop,
+#hud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#backdrop {
+  background: url(../assets/images/summit.webp) center 24% / cover no-repeat;
+}
+canvas {
+  display: none;
+}
+#world {
+  pointer-events: auto;
+  touch-action: none;
+}
+.racing #backdrop,
+.racing #navigation,
+.racing #expandBtn,
+body:not(.racing) #distance,
+body:not(.racing) #pauseBtn {
+  display: none;
+}
+.racing canvas,
+.shopping #world {
+  display: block;
+}
+#loading,
+#shade {
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #001327af;
+  pointer-events: auto;
+}
+#loading {
+  flex-direction: column;
+  gap: 16px;
+  letter-spacing: 0.05em;
+}
+#loading svg {
+  width: 86px;
+  height: 52px;
+}
+#hud {
+  z-index: 4;
+}
+header,
+footer,
+.actions,
+.wallet,
+#navigation,
+nav,
+nav button,
+.row,
+.keys,
+.keys span,
+.location,
+.record,
+.round,
+.glass,
+.cta,
+.outline,
+#rotation,
+#rotation span,
+#categories,
+.item,
+.item .status,
+#downloads {
+  display: flex;
+  align-items: center;
+}
+header {
+  margin: var(--pad) var(--side);
+  justify-content: space-between;
+  height: var(--head);
+}
+#navigation,
+.actions,
+button,
+a {
+  pointer-events: auto;
+}
+.brand {
+  height: var(--head);
+  width: calc(var(--head) * 1.67);
+  filter: drop-shadow(0 2px 7px #07234838);
+}
+nav {
+  gap: clamp(23px, 3.2vw, 61px);
+  height: calc(var(--head) * 0.69);
+  margin-left: clamp(18px, 2.3vw, 48px);
+  padding-left: clamp(18px, 2.5vw, 50px);
+  border-left: var(--thin);
+}
+nav button,
+#categories button,
+.location,
+.record,
+#distance,
+.item,
+#rotation span,
+.readout,
+#pickup {
+  font:
+    700 clamp(18px, 2.55vh, 26px) / 1 Sport,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+nav button {
+  height: var(--head);
+  position: relative;
+  gap: 0.45em;
+  color: #e1edfa;
+  font-size: clamp(20px, 2.8vh, 28px);
+  text-shadow: 0 1px 6px #103052;
+}
+nav button:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  background: var(--hot);
+  height: 4px;
+  transform: scaleX(0) skew(-15deg);
+  transition: transform 0.19s;
+}
+nav button[aria-pressed='true'],
+nav button:hover {
+  color: white;
+}
+nav button[aria-pressed='true']:after {
+  transform: scaleX(1) skew(-15deg);
+}
+nav button svg {
+  width: 0.94em;
+}
+.actions {
+  gap: 12px;
+}
+.round,
+.wallet,
+.glass {
+  background: #051933a8;
+  border: 1px solid #d9edff54;
+  box-shadow: 0 3px 10px #0c29481c;
+  justify-content: center;
+}
+.round,
+.wallet {
+  height: var(--head);
+  border-radius: 80px;
+  font-size: calc(var(--head) * 0.47);
+}
+.round {
+  width: var(--head);
+}
+.round:hover,
+.outline:hover {
+  background: #214467c7;
+  border-color: #fff;
+}
+.wallet {
+  gap: 10px;
+  min-width: calc(var(--head) * 2);
+  padding: 0 18px 0 13px;
+  margin-right: 8px;
+  font: 700 calc(var(--head) * 0.52) / 1 Sport;
+}
+.wallet b {
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+}
+.wallet svg {
+  font-size: 1.12em;
+}
+#storage {
+  position: absolute;
+  top: calc(var(--head) + var(--pad) + 8px);
+  right: var(--side);
+  background: #53321a;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+#hero {
+  position: absolute;
+  top: 49%;
+  left: var(--left);
+  transform: translateY(-50%);
+  width: min(37vw, 58vh, 740px);
+}
+h1 {
+  margin: 0 -1.2%;
+  filter: drop-shadow(0 6px 13px #011c3529);
+}
+h1 img {
+  width: 100%;
+  height: auto;
+}
+.record {
+  gap: 0.62em;
+  margin: clamp(18px, 3.55vh, 47px) 0 clamp(23px, 4.3vh, 58px) 0.2em;
+  font-size: clamp(17px, 2.32vh, 27px);
+  text-shadow: 0 1px 5px #00213d;
+}
+.record svg {
+  color: #ffcc59;
+  font-size: 1.3em;
+}
+.record strong {
+  font-weight: 700;
+  padding-left: 0.7em;
+  border-left: var(--thin);
+  font-size: 1.14em;
+  letter-spacing: 0.015em;
+}
+.row {
+  gap: clamp(12px, 1.2vw, 23px);
+}
+.cta,
+.outline {
+  border-radius: 6px;
+  justify-content: center;
+  gap: 0.55em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.028em;
+  transform: skewX(-9deg);
+  height: clamp(54px, 7.7vh, 88px);
+  font:
+    700 clamp(20px, 2.7vh, 34px) / 1 Sport,
+    sans-serif;
+}
+.cta {
+  background: var(--hot);
+  box-shadow: 0 6px 19px #4a1f170f;
+  font:
+    italic 900 clamp(25px, 3.4vh, 42px) / 1 Race,
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.cta:enabled:hover {
+  background: #ff6a34;
+}
+.cta svg,
+.outline svg {
+  transform: skewX(9deg);
+  font-size: 0.88em;
+}
+.outline {
+  background: #031b36a8;
+  border: 1.5px solid #e5f3ff9e;
+}
+.outline svg {
+  font-size: 1.06em;
+}
+#hero .row {
+  padding-left: 1%;
+}
+#play {
+  width: 51%;
+}
+#more {
+  flex: 1;
+}
+footer {
+  position: absolute;
+  bottom: clamp(20px, 5vh, 70px);
+  left: var(--side);
+  right: var(--side);
+  justify-content: space-between;
+  text-shadow: 0 2px 6px #0c2b4e;
+}
+.keys {
+  gap: clamp(14px, 2.25vw, 48px);
+  font-size: clamp(14px, 1.8vh, 22px);
+  white-space: nowrap;
+}
+.keys span {
+  gap: 7px;
+}
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2em;
+  height: 1.92em;
+  border: 1px solid #ecf7ff9e;
+  border-radius: 5px;
+  background: #07203b73;
+  font:
+    900 1em Base,
+    sans-serif;
+}
+kbd + kbd {
+  margin-left: -3px;
+}
+kbd.space {
+  padding: 0 0.66em;
+  font: 700 1em Base;
+}
+.touch,
+.mobile .keys {
+  display: none;
+}
+.mobile .touch {
+  display: block;
+}
+.location {
+  gap: 0.4em;
+  font-size: clamp(16px, 2.15vh, 27px);
+  letter-spacing: 0.1em;
+}
+.location svg {
+  font-size: 1.15em;
+}
+h2,
+#msg,
+#speed,
+.score b {
+  font: italic 900 clamp(48px, 8vh, 118px) / 1 Race;
+  text-transform: uppercase;
+}
+.shopping #backdrop {
+  background:
+    linear-gradient(90deg, #041327fa 0%, #071b36f5 23%, #0b2543d4 42%, #2644661c 66%),
+    linear-gradient(180deg, #162c49a8, transparent 23%, #bfdef93b 53%, #e2f3ff 79%, #aaccdf);
+}
+.shopping #world {
+  left: auto;
+  right: 0;
+  top: calc(var(--head) + var(--pad));
+  width: 56%;
+  height: calc(100% - var(--head) - var(--pad) - 11vh);
+  cursor: grab;
+}
+.shopping #world:active {
+  cursor: grabbing;
+}
+#rack {
+  pointer-events: auto;
+  position: absolute;
+  top: calc(var(--head) + var(--pad) + 4.7vh);
+  bottom: 1vh;
+  left: var(--left);
+  width: min(37vw, 625px);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 0 8px 5px;
+}
+#rack h2 {
+  font-size: clamp(42px, 7.3vh, 96px);
+}
+#categories {
+  gap: 1.5vw;
+  border-bottom: var(--thin);
+  margin: 1.2vh 0 2.3vh;
+}
+#categories button {
+  padding: 0.7em 0.25em;
+  border-bottom: 3px solid transparent;
+  color: #b7cee5;
+}
+#categories button[aria-pressed='true'] {
+  border-color: var(--hot);
+  color: white;
+}
+#items {
+  display: grid;
+  gap: 1vh;
+}
+.item {
+  width: 100%;
+  text-align: left;
+  background: #0b2542cc;
+  border: 1px solid #87abd352;
+  gap: 1em;
+  border-radius: 7px;
+  padding: 0 0.8em;
+  height: clamp(53px, 8.4vh, 102px);
+  font-size: clamp(18px, 2.65vh, 36px);
+}
+.item .art {
+  width: 2.2em;
+  height: 90%;
+  filter: drop-shadow(1px 2px 3px #00173075);
+}
+.item:hover {
+  background: #294f76;
+}
+.item[aria-pressed='true'] {
+  border-color: #ff7846;
+  box-shadow: inset 3px 0 var(--hot);
+  background: linear-gradient(105deg, #a3472e73, #132f4ded);
+}
+.item .status {
+  margin-left: auto;
+  gap: 0.37em;
+  font-size: 0.81em;
+  color: #c3defb;
+  letter-spacing: 0.03em;
+}
+.item .price {
+  color: #ffdb85;
+  font-size: 1em;
+}
+.item .active {
+  color: #89f6dd;
+}
+.item .status svg {
+  font-size: 1.2em;
+}
+#description,
+#feedback {
+  margin: 2vh 0 1.5vh;
+  color: #e2f1ff;
+  font-size: clamp(14px, 1.98vh, 26px);
+  min-height: 2.8em;
+}
+#feedback {
+  margin: 1vh 0;
+  color: #91f6de;
+  min-height: 0;
+}
+#purchase {
+  min-width: 54%;
+  padding: 0 1em;
+  margin-left: 6px;
+  font-size: clamp(20px, 2.8vh, 32px);
+  height: clamp(45px, 6.8vh, 82px);
+}
+#purchase:disabled {
+  color: #e7f0fa;
+  background: #30506e;
+  border: 1px solid #9cc5e761;
+}
+#purchase svg {
+  font-size: 1.1em;
+}
+#rotation {
+  position: absolute;
+  bottom: var(--pad);
+  right: 0;
+  width: 56%;
+  gap: 3vw;
+  justify-content: center;
+}
+#rotation span {
+  font-size: clamp(16px, 2.15vh, 26px);
+  color: #153553;
+  gap: 0.5em;
+}
+#rotation span svg {
+  font-size: 1.45em;
+}
+#rotation button {
+  font: 700 calc(var(--head) * 0.86) / 1 Sport;
+  padding-bottom: 0.18em;
+}
+.racing {
+  --side: clamp(13px, 2.8vw, 64px);
+  --pad: clamp(14px, 3vh, 48px);
+}
+#distance,
+.glass,
+#speed {
+  border-radius: 7px;
+  padding: 0.48em 0.83em;
+  line-height: 1;
+  gap: 0.5em;
+}
+#distance,
+#speed {
+  background: #041a34b8;
+  font: italic 900 clamp(24px, 3.65vh, 55px) / 1 Race;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#descent,
+#pickup,
+#speed,
+#msg {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#descent {
+  top: var(--pad);
+  height: var(--head);
+  font: 700 clamp(17px, 2.55vh, 33px) / 1 Sport;
+}
+#descent svg {
+  width: 1.7em;
+  height: 1.2em;
+}
+#descent i {
+  height: 1em;
+  width: 1px;
+  background: #b0d3ed88;
+}
+#pickup {
+  top: calc(var(--pad) + var(--head) + 11px);
+  font-size: clamp(16px, 2.2vh, 25px);
+  color: #b9f5ff;
+  text-transform: none;
+  letter-spacing: 0.025em;
+}
+#speed,
+#danger,
+#power {
+  position: absolute;
+  bottom: var(--pad);
+}
+#speed {
+  display: flex;
+  align-items: baseline;
+  gap: 0.36em;
+  padding: 0.25em 0.55em;
+  font-size: clamp(33px, 5.4vh, 64px);
+}
+#speed small {
+  font: 700 0.45em Sport;
+}
+#danger {
+  left: var(--side);
+}
+#power {
+  right: var(--side);
+}
+#power,
+#danger {
+  font-size: clamp(15px, 2vh, 30px);
+  padding: 0.8em 1em;
+  border-radius: 9px;
+  gap: 1em;
+}
+#power svg,
+#danger svg {
+  color: #f2f8ff;
+  font-size: 1.9em;
+}
+#danger svg {
+  width: 2.2em;
+}
+#power.ready {
+  background: var(--hot);
+}
+.readout {
+  width: clamp(130px, 12vw, 244px);
+  text-align: left;
+  font-size: 1.25em;
+}
+.readout div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.readout small {
+  font-size: 0.83em;
+  letter-spacing: 0.02em;
+}
+.meter {
+  display: block;
+  margin-top: 0.4em;
+  background: #07121e82;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  background: #6ce8ff;
+  height: 0.31em;
+}
+#charge {
+  background: #ffbe40;
+}
+#power.ready #charge {
+  background: white;
+}
+#danger.risk {
+  background: #972b1ae8;
+}
+#danger.risk .meter i {
+  background: #ff8152;
+}
+#msg {
+  top: 23%;
+  text-shadow:
+    0 3px 12px #00152ccc,
+    1px 2px 2px #0c3047cc;
+  font-size: clamp(30px, min(7vw, 6vh), 75px);
+}
+#msg.aerial {
+  color: #ffdb73;
+}
+#shade {
+  background: #031327a3;
+  backdrop-filter: blur(5px);
+  padding: 15px;
+}
+#panel {
+  width: min(100%, 585px);
+  max-height: 100%;
+  position: relative;
+  overflow: auto;
+  padding: clamp(22px, 5vh, 48px);
+  border: var(--thin);
+  border-top: 5px solid var(--hot);
+  background: linear-gradient(145deg, #102f4cf7, #06172aff);
+  border-radius: 9px;
+  box-shadow: 0 20px 75px #071c385c;
+}
+#panel h2 {
+  font-size: clamp(38px, 6.3vh, 68px);
+}
+#panel p {
+  color: #d4e3f3;
+  margin: 1.2em 0;
+  font-size: clamp(14px, 2.1vh, 18px);
+}
+#close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  height: 36px;
+  width: 36px;
+  font-size: 19px;
+}
+#panel .keys {
+  font-size: 13px;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-block: var(--thin);
+}
+#panel .row {
+  gap: 12px;
+  margin-top: 26px;
+}
+#panel .row button {
+  flex: 1;
+  height: 52px;
+  font-size: 21px;
+}
+#panel .row #primary {
+  flex: 1.4;
+}
+.score {
+  display: flex;
+  gap: 30%;
+  padding: 20px 0;
+  border-block: var(--thin);
+  font: 700 19px Sport;
+  text-transform: uppercase;
+}
+.score b {
+  display: flex;
+  gap: 8px;
+  font-size: 36px;
+  align-items: center;
+  text-transform: none;
+}
+.score svg {
+  font-size: 26px;
+}
+#downloads {
+  gap: 8px 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  font-size: 14px;
+  color: #baddf9;
+}
+@media (max-width: 980px), (max-height: 580px) {
+  :root {
+    --head: 40px;
+    --pad: 18px;
+    --side: 3.6vw;
+    --left: 5.5vw;
+  }
+  #hero {
+    width: min(42vw, 61vh);
+  }
+  .cta,
+  .outline {
+    height: 49px;
+    border-radius: 4px;
+    font-size: 18px;
+  }
+  .cta {
+    font-size: 22px;
+  }
+  .record {
+    margin: 2.8vh 0 4vh;
+    font-size: 16px;
+  }
+  .keys {
+    gap: 12px;
+    font-size: 13px;
+  }
+  #rack {
+    width: 41vw;
+    left: 4vw;
+  }
+  .item {
+    gap: 0.55em;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .wallet {
+    margin-right: 2px;
+  }
+  #categories {
+    gap: 15px;
+  }
+}
+@media (max-width: 780px) {
+  .location {
+    display: none;
+  }
+  .keys {
+    gap: 2vw;
+  }
+  #descent {
+    top: calc(var(--head) + var(--pad) + 16px);
+    left: var(--side);
+    transform: none;
+    height: auto;
+    font-size: 15px;
+    padding: 0.5em;
+  }
+  #pickup {
+    top: calc(var(--pad) + 5px);
+  }
+  #power,
+  #danger {
+    padding: 0.65em 0.8em;
+    font-size: 13px;
+    gap: 0.45em;
+  }
+  .readout {
+    width: 110px;
+  }
+  #distance {
+    height: var(--head);
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #backdrop {
+    background-position:
+      center,
+      center,
+      78% 0%;
+    background-size:
+      cover,
+      cover,
+      auto 85%;
+    background-color: #092743;
+  }
+  #backdrop:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #071c31 15%, #0b2946d9 27%, transparent 62%);
+  }
+  #hero {
+    top: auto;
+    bottom: 15%;
+    transform: none;
+    width: min(63vw, 47vh);
+  }
+  .location {
+    display: none;
+  }
+  .shopping #backdrop {
+    background: linear-gradient(
+      0deg,
+      #061a32 0%,
+      #113256 46%,
+      #bdd3e7 54%,
+      transparent 69%,
+      #0d284878 100%
+    );
+  }
+  .shopping #backdrop:after {
+    display: none;
+  }
+  .shopping #world {
+    top: calc(var(--pad) + var(--head) + 2px);
+    width: 100%;
+    height: calc(49% - var(--pad) - var(--head));
+  }
+  #rack {
+    top: 49%;
+    left: var(--side);
+    width: calc(100% - var(--side) * 2);
+    padding: 0 5px 30px;
+  }
+  #rack h2,
+  #rotation span {
+    display: none;
+  }
+  #rotation {
+    width: 90%;
+    left: 5%;
+    bottom: auto;
+    top: 28%;
+    justify-content: space-between;
+  }
+  #categories {
+    margin: 0 0 1.6vh;
+    gap: 20px;
+  }
+  #categories button {
+    font-size: 18px;
+    padding: 0.56em 0.2em;
+    text-shadow: 0 2px 4px #031d36;
+    color: white;
+  }
+  #items {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  #items:has(:nth-child(4)) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4em;
+    padding: 0.47em 0.1em;
+    height: clamp(83px, 13vh, 168px);
+    font-size: clamp(14px, 3.6vw, 22px);
+  }
+  .item .art {
+    width: 100%;
+    height: 47%;
+  }
+  .item .status {
+    margin: auto 0 0;
+    font-size: 0.84em;
+  }
+  .item[aria-pressed='true'] {
+    box-shadow: inset 0 -3px var(--hot);
+  }
+  #description {
+    margin: 1.4vh 0;
+  }
+  #purchase {
+    width: calc(100% - 12px);
+  }
+  #feedback {
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px) and (min-aspect-ratio: 1/2.9) {
+  :root {
+    --head: 35px;
+    --pad: 18px;
+    --side: 4.4vw;
+    --left: 6vw;
+  }
+  #hero {
+    width: min(79vw, 42vh);
+    bottom: 13.6%;
+  }
+  #backdrop {
+    background-position:
+      center,
+      center,
+      86% top;
+    background-size:
+      cover,
+      cover,
+      auto 69%;
+  }
+  #backdrop:after {
+    background: linear-gradient(0deg, #071d33 4%, #071f39 31%, #0d2d5099 48%, transparent 70%);
+  }
+  nav {
+    gap: 16px;
+    padding-left: 0;
+    margin-left: 14px;
+    border: 0;
+  }
+  nav button {
+    font-size: 17px;
+  }
+  nav button svg {
+    display: none;
+  }
+  nav button:after {
+    height: 3px;
+  }
+  .brand {
+    width: 44px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .wallet {
+    min-width: 60px;
+    margin: 0;
+    padding: 0 9px;
+    gap: 4px;
+  }
+  .cta,
+  .outline {
+    height: 50px;
+  }
+  .record {
+    margin: 2.5vh 0 3.4vh;
+  }
+  footer {
+    justify-content: center;
+    bottom: 4vh;
+    font-size: 13px;
+  }
+  footer .keys {
+    font-size: 10px;
+    gap: 2.8vw;
+  }
+  footer .keys span {
+    gap: 3px;
+  }
+  footer kbd {
+    min-width: 1.55em;
+  }
+  #panel .row {
+    gap: 7px;
+  }
+  #panel .row button {
+    font-size: 16px;
+    height: 44px;
+  }
+  #panel .keys {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #downloads {
+    font-size: 12px;
+  }
+  #descent {
+    top: calc(var(--pad) + var(--head) + 11px);
+  }
+  #speed {
+    font-size: 25px;
+    bottom: calc(var(--pad) + 64px);
+  }
+  #pickup {
+    top: calc(var(--pad) + var(--head) + 11px);
+    left: auto;
+    right: var(--side);
+    transform: none;
+    font-size: 14px;
+  }
+  #power,
+  #danger {
+    font-size: 12px;
+    padding: 0.77em 0.69em;
+    gap: 0.43em;
+  }
+  .readout {
+    width: 25vw;
+  }
+  #power svg,
+  #danger svg {
+    font-size: 1.6em;
+  }
+}
+@media (max-width: 365px) {
+  .brand {
+    display: none;
+  }
+  nav {
+    margin: 0;
+  }
+  #panel {
+    padding: 15px;
+  }
+  .item {
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  :root {
+    --pad: 12px;
+    --head: 33px;
+    --left: 5.5vw;
+  }
+  #hero {
+    width: clamp(236px, 65vh, 350px);
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-49%);
+  }
+  #hero .row button {
+    height: 39px;
+    font-size: 17px;
+  }
+  .record {
+    font-size: 13px;
+    margin: 2.9vh 0;
+  }
+  nav button {
+    font-size: 17px;
+  }
+  footer {
+    bottom: 3vh;
+    font-size: 12px;
+  }
+  #rack {
+    top: calc(var(--head) + 24px);
+    width: 46vw;
+    left: 3vw;
+    padding-bottom: 20px;
+  }
+  #rack h2 {
+    display: none;
+  }
+  #categories {
+    margin: 0 0 1vh;
+  }
+  #categories button {
+    font-size: 15px;
+    padding: 5px;
+  }
+  .item {
+    font-size: 16px;
+    height: clamp(35px, 11vh, 48px);
+  }
+  #description {
+    font-size: 13px;
+    margin: 5px 0;
+  }
+  #purchase {
+    font-size: 16px;
+    height: 34px;
+  }
+  #rotation span {
+    font-size: 14px;
+  }
+  #rotation {
+    bottom: 6px;
+  }
+  #speed {
+    font-size: 25px;
+    bottom: var(--pad);
+  }
+  #danger,
+  #power {
+    font-size: 11px;
+  }
+  #descent {
+    top: var(--pad);
+    left: 44%;
+    transform: translateX(-50%);
+    height: var(--head);
+    font-size: 15px;
+  }
+  #pickup {
+    top: calc(var(--pad) + var(--head) + 3px);
+    font-size: 13px;
+  }
+}
+
+#ridge {
+  display: none;
+  position: absolute;
+  object-fit: cover;
+  object-position: 55% 30%;
+  width: 100%;
+  height: 90%;
+  filter: blur(4px);
+  transform: scale(1.02);
+  pointer-events: none;
+}
+.shopping #ridge {
+  display: block;
+}
+@media (max-aspect-ratio: 1/1) {
+  #ridge {
+    height: 59%;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  #backdrop {
+    background-position:
+      center,
+      center,
+      center 8%;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 13/10) {
+  #backdrop {
+    background-position:
+      center,
+      center,
+      65% 25%;
+  }
+  #hero {
+    width: 42vw;
+  }
+  #more {
+    font-size: 19px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #backdrop {
+    background-position:
+      center,
+      center,
+      center 3%;
+  }
+}
+#ridge {
+  height: 100%;
+}
+@media (max-aspect-ratio: 1/1) {
+  #ridge {
+    height: 59%;
+  }
+}
+nav button[aria-pressed='false']:after {
+  transition: none;
+}
+#categories button,
+.cta:disabled {
+  transition: none;
+}
+#best,
+#gap {
+  text-transform: none;
+}
+.racing #sound {
+  display: flex;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #categories button {
+    font-size: 14px;
+  }
+  #rotation {
+    width: 51%;
+  }
+}
+/* Gear rendered from the same Blender model as the skier. */
+#items {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 0.85vh, 12px);
+}
+.item {
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 0.32em;
+  padding: 0.43em 0.05em 0.55em;
+  text-align: center;
+  height: min(16.2vh, 13vw, 195px);
+  font-size: clamp(12px, min(1.34vw, 2.29vh), 26px);
+  letter-spacing: 0.03em;
+}
+.item .art {
+  width: auto;
+  height: 56%;
+  aspect-ratio: 1;
+  flex-shrink: 1;
+  min-height: 0;
+}
+.item .model {
+  background-image: var(--gear);
+  background-size: 1200% 600%;
+  background-repeat: no-repeat;
+}
+.item .status {
+  margin: 0;
+  font-size: 0.92em;
+  letter-spacing: 0.025em;
+}
+.item .active {
+  font-size: 0.81em;
+}
+.item[aria-pressed='true'] {
+  box-shadow: inset 0 -3px var(--hot);
+}
+.item span {
+  white-space: nowrap;
+}
+#description {
+  min-height: 1.45em;
+}
+#rack {
+  overscroll-behavior: contain;
+}
+#danger .readout {
+  font-size: min(1.19em, 1.67vw);
+  letter-spacing: 0.026em;
+}
+#power .readout {
+  letter-spacing: 0.035em;
+}
+@media (max-aspect-ratio: 1/1) {
+  #rack {
+    top: 47.5%;
+    bottom: 0;
+    padding: 0 1px 8px;
+  }
+  .shopping #world {
+    height: calc(47% - var(--pad) - var(--head));
+  }
+  #categories {
+    margin: 0 0 1vh;
+  }
+  #categories button {
+    padding: 0.42em 0.18em;
+    font-size: clamp(14px, 2.25vh, 23px);
+  }
+  .item {
+    height: 12.45vh;
+    font-size: clamp(11px, min(3.44vw, 1.97vh), 23px);
+  }
+  #description {
+    margin: 1vh 0;
+    font-size: clamp(12px, 1.76vh, 19px);
+  }
+  #feedback {
+    margin: 0.6vh 0;
+    font-size: clamp(12px, 1.65vh, 17px);
+  }
+  #purchase {
+    height: clamp(36px, 6.55vh, 68px);
+  }
+}
+@media (max-width: 780px) {
+  #danger .readout {
+    font-size: 1.15em;
+  }
+}
+@media (max-width: 600px) {
+  #danger .readout {
+    font-size: min(1.22em, 3.23vw);
+    width: 26vw;
+  }
+  #power .readout {
+    font-size: min(1.25em, 3.48vw);
+  }
+  #pickup {
+    font-size: clamp(11px, 3.1vw, 14px);
+  }
+  #msg {
+    font-size: clamp(23px, 6.4vw, 34px);
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #rack {
+    top: calc(var(--head) + 16px);
+    padding-bottom: 3px;
+  }
+  .item {
+    height: 19vh;
+    font-size: min(1.68vw, 3.16vh);
+    gap: 0.2em;
+    padding: 0.24em 0.01em 0.38em;
+  }
+  #description,
+  #feedback {
+    font-size: clamp(11px, 3.16vh, 14px);
+    margin: 1.35vh 0;
+  }
+  #danger .readout {
+    font-size: 1.15em;
+  }
+}
+.mobile #panel .keys {
+  display: none;
+}
+#msg .combo {
+  display: block;
+  font: 700 0.52em Sport;
+  letter-spacing: 0.045em;
+  color: #fff;
+  margin-top: 0.24em;
+}
+#msg:has(.combo) {
+  text-align: center;
+}
+@media (max-width: 600px) {
+  #panel .touch {
+    font-size: 14px;
+    color: white;
+  }
+  #panel h2 {
+    font-size: clamp(30px, 9.7vw, 43px);
+  }
+  #downloads {
+    gap: 8px 12px;
+  }
+  #panel p {
+    margin: 1em 0;
+  }
+  #panel .row {
+    margin-top: 16px;
+  }
+  #panel .row #primary {
+    flex: 1.23;
+  }
+  .racing #descent {
+    font-size: clamp(11px, 3.4vw, 15px);
+  }
+}
+
+#opening {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(0deg, #05152a6b, transparent 24%);
+  --bars: 6vh;
+}
+#opening:before,
+#opening:after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--bars);
+  background: #030b14;
+}
+#opening:after {
+  bottom: 0;
+}
+#summit,
+#skip {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: calc(9vh + env(safe-area-inset-bottom));
+  height: 44px;
+  text-transform: uppercase;
+  color: white;
+}
+#summit {
+  left: var(--side);
+  gap: 0.62em;
+  font: italic 900 clamp(24px, 4.6vh, 52px) / 1 Race;
+  letter-spacing: 0.023em;
+  text-shadow: 0 3px 10px #09223caf;
+}
+#summit svg {
+  width: 1.5em;
+  filter: drop-shadow(0 2px 4px #08274866);
+}
+#skip {
+  right: var(--side);
+  font: 700 clamp(17px, 2.3vh, 29px) Sport;
+  letter-spacing: 0.08em;
+  gap: 0.52em;
+  background: #04172ab5;
+  border: 1px solid #fff8;
+  border-radius: 6px;
+  padding: 0 1.15em;
+  cursor: pointer;
+}
+#skip:hover {
+  background: #163655ed;
+  border-color: white;
+}
+#skip svg {
+  width: 0.89em;
+}
+@media (max-width: 600px) {
+  #summit {
+    font-size: 6.7vw;
+  }
+  #skip {
+    font-size: 16px;
+    padding: 0 0.89em;
+  }
+}
+/* Keep all three rows of gear above the purchase button. */
+#rack {
+  top: calc(var(--head) + var(--pad) + 2.35vh);
+}
+#rack h2 {
+  font-size: clamp(29px, 5.8vh, 76px);
+}
+#categories {
+  margin: 0.3vh 0 1.65vh;
+}
+#categories button {
+  padding: 0.53em 0.25em;
+}
+.item {
+  height: min(14vh, 12vw, 188px);
+  font-size: clamp(11px, min(1.29vw, 2.08vh), 25px);
+  padding: 0.25em 0.05em 0.4em;
+  gap: 0.21em;
+}
+.item .art {
+  height: 59%;
+}
+#description {
+  margin: 1.65vh 0 1.3vh;
+  font-size: clamp(13px, 1.96vh, 24px);
+}
+#feedback {
+  font-size: clamp(12px, 1.76vh, 20px);
+}
+#purchase {
+  height: clamp(38px, 6.15vh, 72px);
+}
+@media (max-aspect-ratio: 1/1) {
+  #rack {
+    top: 44.5%;
+    padding-bottom: 4px;
+  }
+  .shopping #world {
+    height: calc(44% - var(--pad) - var(--head));
+  }
+  #rotation {
+    top: 24%;
+  }
+  #categories {
+    margin: 0 0 0.85vh;
+  }
+  #categories button {
+    padding: 0.34em 0.17em;
+  }
+  .item {
+    height: 10.55vh;
+    font-size: clamp(11px, min(3.36vw, 1.91vh), 21px);
+  }
+  #description,
+  #feedback {
+    margin: 0.85vh 0;
+    font-size: clamp(11px, 1.64vh, 18px);
+  }
+  #purchase {
+    height: clamp(34px, 6vh, 65px);
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #rack {
+    top: calc(var(--head) + var(--pad) + 3px);
+  }
+  #categories {
+    margin: 0 0 1vh;
+  }
+  #categories button {
+    padding: 0.23em;
+  }
+  .item {
+    height: 15.2vh;
+    font-size: min(1.71vw, 3.27vh);
+    gap: 0.1em;
+    padding: 0.14em;
+  }
+  .item .art {
+    height: 48%;
+  }
+  #description,
+  #feedback {
+    margin: 0.68vh 0;
+    font-size: clamp(10px, 2.96vh, 13px);
+  }
+  #purchase {
+    height: clamp(28px, 8vh, 39px);
+    font-size: 16px;
+  }
+}
+#openMap {
+  margin: 1.75vh auto 0 1.7%;
+  width: 98%;
+  font-size: clamp(16px, 2.2vh, 24px);
+  height: clamp(38px, 5.7vh, 72px);
+  color: white;
+}
+#openMap svg:last-child {
+  margin-left: 0.2em;
+}
+#trailMap {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  background: #031327bd;
+  backdrop-filter: blur(6px);
+  padding: 12px;
+}
+#trailMap section {
+  width: min(760px, 100%);
+  background: linear-gradient(145deg, #143750fa, #041932fc);
+  border: var(--thin);
+  border-top: 4px solid var(--hot);
+  border-radius: 12px;
+  padding: clamp(16px, 3.5vh, 35px);
+  position: relative;
+  overflow: auto;
+  max-height: calc(100dvh - 24px);
+}
+#trailMap h2 {
+  font-size: clamp(32px, 5.8vh, 62px);
+}
+#trailMap p {
+  color: #d4eaff;
+  margin: 1vh 0 2vh;
+  font-size: clamp(13px, 1.8vh, 18px);
+  max-width: 94%;
+}
+#closeMap {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+}
+#zones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(7px, 1.3vh, 14px);
+}
+#zones button {
+  position: relative;
+  isolation: isolate;
+  background-image: var(--map);
+  background-size: 200% 300%;
+  overflow: hidden;
+  border: 1px solid #badcfca8;
+  border-radius: 7px;
+  min-width: 0;
+  text-align: left;
+  height: clamp(83px, 16vh, 186px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: min(1.47vh, 14px);
+}
+#zones button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #00132bdd, transparent 60%);
+  z-index: -1;
+}
+#zones button:hover {
+  border-color: var(--hot);
+  box-shadow: inset 0 0 0 2px var(--hot);
+}
+#zones span {
+  background: #081f39db;
+  border-radius: 4px;
+  padding: 0.19em 0.47em;
+  font: 700 clamp(14px, 1.9vh, 23px) Sport;
+}
+#zones b {
+  font: italic 900 clamp(18px, min(5vw, 3.72vh), 40px) / 1 Race;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px #001229;
+}
+#fullRun {
+  width: 100%;
+  margin: 2vh 0 0;
+  height: clamp(42px, 6.3vh, 62px);
+}
+#locationLine,
+#styleScore {
+  position: absolute;
+  top: calc(var(--head) + var(--pad) + 10px);
+  font: 700 clamp(16px, 2.35vh, 26px) / 1 Sport;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  overflow: hidden;
+}
+#locationLine {
+  left: var(--side);
+}
+#practice {
+  font-size: 0.77em;
+  color: #ffda83;
+}
+#styleScore {
+  right: var(--side);
+}
+#combo {
+  color: #ffcf57;
+  font-size: 1.14em;
+}
+#combo:empty {
+  display: none;
+}
+#timer {
+  height: 3px;
+  background: #ffcd5f;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: left;
+}
+#styleResult {
+  font: 700 clamp(20px, 3vh, 32px) Sport;
+  color: #ffdb72;
+  text-transform: uppercase;
+}
+#msg {
+  pointer-events: none;
+  text-align: center;
+  top: 24%;
+}
+#routeChoice,
+#freestyle {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#routeChoice {
+  top: 22%;
+  gap: clamp(5px, 2vw, 25px);
+}
+#routeChoice.reverse {
+  flex-direction: row-reverse;
+}
+#routeChoice span,
+#freestyle button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  border-radius: 7px;
+  color: white;
+  background: #052341e6;
+  padding: 0.48em 0.7em;
+  font: 700 clamp(17px, 2.72vh, 28px) Sport;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+#routeChoice span {
+  border-bottom: 4px solid #12efb8;
+  background: #005b4dea;
+}
+#routeChoice #risky {
+  border-color: #ff782b;
+  background: #9e3414f2;
+}
+#routeChoice small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.92em;
+}
+#routeChoice:not(.reverse) #gentle:before,
+#routeChoice.reverse #risky:before {
+  content: '';
+  width: 0.49em;
+  height: 0.49em;
+  transform: rotate(-45deg);
+  border-top: 0.15em solid;
+  border-left: 0.15em solid;
+}
+#routeChoice:not(.reverse) #risky:after,
+#routeChoice.reverse #gentle:after {
+  content: '';
+  width: 0.49em;
+  height: 0.49em;
+  transform: rotate(45deg);
+  border-top: 0.15em solid;
+  border-right: 0.15em solid;
+}
+#freestyle {
+  bottom: calc(var(--pad) + max(66px, 10vh));
+}
+#freestyle button {
+  height: clamp(39px, 6vh, 63px);
+  border: 1px solid #b7e5ffab;
+  box-shadow: 0 3px 9px #102d5340;
+  font-size: clamp(16px, 2.3vh, 27px);
+  padding: 0.42em 0.78em;
+}
+#freestyle button:disabled {
+  opacity: 0.53;
+}
+#freestyle .queued,
+#freestyle #balance {
+  background: #086b60;
+  border-color: #60ffe3;
+}
+#freestyle #balance {
+  min-width: 172px;
+  box-shadow: 0 0 13px #19ffdfa3;
+}
+#freestyle kbd {
+  font-size: 0.69em;
+}
+.mobile #freestyle kbd {
+  display: none;
+}
+@media (max-width: 980px), (max-aspect-ratio: 1/1) {
+  #locationLine,
+  #styleScore {
+    font-size: clamp(13px, 1.96vh, 18px);
+  }
+  #locationLine {
+    top: calc(var(--head) + var(--pad) + 52px);
+  }
+  #styleScore {
+    top: calc(var(--head) + var(--pad) + 11px);
+  }
+  #pickup {
+    top: calc(var(--head) + var(--pad) + 52px);
+    left: auto;
+    right: var(--side);
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  #openMap {
+    margin-top: 11px;
+  }
+  #hero {
+    bottom: 12.3%;
+  }
+  #freestyle {
+    bottom: calc(var(--pad) + 111px);
+    gap: 6px;
+  }
+  #freestyle button {
+    height: 42px;
+    font-size: 16px;
+    min-width: 73px;
+  }
+  #routeChoice span {
+    font-size: 16px;
+    padding: 0.5em;
+  }
+  #msg {
+    font-size: clamp(22px, 6.3vw, 32px);
+  }
+  #locationLine,
+  #pickup {
+    top: calc(var(--head) + var(--pad) + 49px);
+    font-size: 13px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #hero #openMap {
+    height: 30px;
+    margin-top: 9px;
+  }
+  #locationLine,
+  #styleScore {
+    top: calc(var(--head) + var(--pad) + 5px);
+    font-size: 13px;
+  }
+  #pickup {
+    top: calc(var(--head) + var(--pad) + 5px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    font-size: 12px;
+  }
+  #freestyle {
+    bottom: calc(var(--pad) + 45px);
+  }
+  #freestyle button {
+    height: 33px;
+    font-size: 13px;
+  }
+  #routeChoice,
+  #msg {
+    top: 26%;
+  }
+}
+#zones span {
+  align-self: flex-start;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #zones {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #zones button {
+    height: max(68px, 21vh);
+  }
+  #zones b {
+    font-size: clamp(15px, 4.8vh, 22px);
+  }
+  #trailMap section {
+    padding: 10px 16px;
+  }
+  #fullRun {
+    height: 9vh;
+    min-height: 32px;
+    font-size: 18px;
+  }
+  #trailMap p {
+    margin: 0 0 2vh;
+  }
+}
+
+#msg.underFork {
+  top: 31%;
+  font-size: clamp(21px, 4.1vh, 40px);
+}
+#styleResult {
+  margin-top: 10px;
+}
+#styleResult small {
+  font-size: 0.74em;
+  color: #cdeafe;
+  display: block;
+  margin-top: 4px;
+}
+#balance {
+  touch-action: none;
+}
+#panel #instructions p {
+  margin: 0.8em 0;
+}
+.mobile #instructions .deskTip {
+  display: none;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #msg.underFork {
+    top: 39%;
+    font-size: 18px;
+  }
+}
+@media (max-width: 600px) {
+  #panel #instructions p {
+    font-size: clamp(13px, 1.9vh, 15px);
+  }
+  #msg.underFork {
+    top: calc(22% + 50px);
+    font-size: 20px;
+  }
+}
+@media (max-width: 600px) and (max-height: 680px) {
+  #routeChoice {
+    top: 24%;
+  }
+  #msg.underFork {
+    top: calc(24% + 49px);
+  }
+}
+#sunPicker {
+  display: flex;
+  padding: 3px;
+  background: #031429ab;
+  border: 1px solid #bfdcf540;
+  border-radius: 8px;
+  margin: 0 0 1.35vh;
+  gap: 4px;
+}
+#sunPicker button {
+  flex: 1;
+  text-transform: uppercase;
+  color: #d5e8f7;
+  letter-spacing: 0.04em;
+  font: 700 clamp(14px, 2.1vh, 22px) Sport;
+  padding: 0.38em 0.12em;
+  border-radius: 5px;
+}
+#sunPicker button[aria-pressed='true'] {
+  background: #e7f5ff;
+  color: #0b243c;
+  box-shadow: 0 1px 4px #071a3280;
+}
+#sunPicker button:hover {
+  box-shadow: inset 0 0 0 1px #ffffff82;
+}
+#zones button {
+  height: clamp(78px, 14vh, 175px);
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #zones button {
+    height: max(58px, 18.6vh);
+  }
+  #sunPicker {
+    margin-bottom: 6px;
+  }
+  #sunPicker button {
+    padding: 0.2em 0.12em;
+  }
+  #trailMap p {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+}
+
+#preferences {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+#preferences button {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  flex: 1;
+  min-height: 41px;
+  padding: 0 0.72em;
+  background: #05172c99;
+  border: 1px solid #7ea2bc66;
+  border-radius: 7px;
+  text-transform: uppercase;
+  font: 700 clamp(15px, 2vh, 18px) Sport;
+  letter-spacing: 0.04em;
+}
+#preferences b {
+  margin-left: auto;
+  color: #c1d6ea;
+  font-weight: 700;
+}
+#preferences svg {
+  height: 1.05em;
+  width: 1.05em;
+  fill: currentColor;
+}
+#preferences button[aria-pressed='true'] {
+  background: #12666c66;
+  border-color: #77f1e199;
+}
+#preferences [aria-pressed='true'] b,
+#preferences [aria-pressed='true'] svg {
+  color: #7effe4;
+}
+#preferences button:hover {
+  border-color: white;
+}
+@media (max-width: 420px) {
+  #preferences button {
+    padding: 0 0.48em;
+    gap: 0.28em;
+    font-size: 14px;
+  }
+}
+@media (max-width: 355px) {
+  #preferences svg {
+    display: none;
+  }
+}
+#training {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.3vh;
+  border-bottom: 1px solid #80c6df4d;
+}
+#training button {
+  flex: 1;
+  color: #adcadf;
+  font: italic 900 clamp(17px, 2.5vh, 25px) Race;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.21em 0 0.34em;
+  border-bottom: 3px solid transparent;
+}
+#training button[aria-pressed='true'] {
+  border-color: var(--hot);
+  color: white;
+}
+#zones.special span {
+  background: #073348e6;
+  color: #9afbee;
+}
+#zones.special b {
+  font-size: clamp(16px, min(4.1vw, 3.25vh), 35px);
+}
+#danger {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#caution,
+#rearLabel {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  gap: 0.65em;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 21%;
+  background: linear-gradient(110deg, #421424f2, #091b30ed);
+  border: 1px solid #ffab8d9c;
+  border-bottom: 3px solid #ff6732;
+  border-radius: 9px;
+  padding: 0.48em 0.95em 0.6em;
+  box-shadow: 0 6px 18px #06203833;
+  font: 700 clamp(16px, 2.2vh, 23px) / 1.07 Sport;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#caution i {
+  display: grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  background: #ff6029;
+  border-radius: 50%;
+  font: bold 1.1em Base;
+}
+#caution i:before {
+  content: '!';
+}
+#caution b {
+  font: italic 900 1.4em/1 Race;
+}
+#caution span {
+  display: block;
+  letter-spacing: 0.035em;
+  margin-top: 0.12em;
+  color: #ffd8ae;
+}
+#caution[data-type='left'] i:before,
+#caution[data-type='right'] i:before,
+#caution[data-type='jump'] i:before {
+  content: '';
+  width: 0.55em;
+  height: 0.55em;
+  border-top: 3px solid;
+  border-right: 3px solid;
+  transform: rotate(-135deg);
+  margin-left: 0.18em;
+}
+#caution[data-type='right'] i:before {
+  transform: rotate(45deg);
+  margin: 0 0.18em 0 0;
+}
+#caution[data-type='jump'] i:before {
+  transform: rotate(-45deg);
+  margin: 0.18em 0 0;
+}
+#caution[data-type='info'],
+#caution[data-type='jump'],
+#rearLabel {
+  background: #062539e6;
+  border-color: #66fff2;
+}
+#caution[data-type='info'] i,
+#caution[data-type='jump'] i {
+  background: #078e90;
+}
+#caution[data-type='info'] span,
+#caution[data-type='jump'] span {
+  color: #8effed;
+}
+#rearLabel {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+#freestyle .queued,
+[data-trick='link'] {
+  color: #91ffde;
+}
+#freestyle [data-trick='link'] {
+  border-color: #78f4ec;
+}
+#msg .combo {
+  font-size: clamp(13px, min(3.65vw, 2.5vh), 32px);
+}
+@media (max-width: 980px) and (orientation: portrait) {
+  #freestyle.rack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: min(94%, 460px);
+    gap: 5px;
+  }
+  #freestyle.rack button {
+    padding: 0 0.21em;
+    height: clamp(32px, 4.8vh, 46px);
+    font-size: clamp(13px, 3.92vw, 18px);
+  }
+  #caution,
+  #rearLabel {
+    top: max(21%, 144px);
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #freestyle {
+    gap: 4px;
+  }
+  #freestyle button {
+    font-size: clamp(11px, 1.9vw, 15px);
+    padding: 0 0.42em;
+  }
+  #caution,
+  #rearLabel {
+    top: 28%;
+    font-size: 13px;
+  }
+  #zones button {
+    height: 16.1vh;
+  }
+  #training {
+    margin-bottom: 4px;
+  }
+}
+#training button {
+  transition: none;
+}
+@media (max-height: 795px) and (orientation: portrait) {
+  #speed {
+    top: calc(var(--pad) + var(--head) + 49px);
+    bottom: auto;
+    right: var(--side);
+    left: auto;
+    transform: none;
+    font-size: 18px;
+    background: #051e39ce;
+    padding: 0.23em 0.48em;
+  }
+  #pickup {
+    right: calc(var(--side) + 70px);
+    font-size: 11px;
+    max-width: calc(100vw - 246px);
+    text-align: center;
+    white-space: normal;
+    line-height: 1.15;
+    padding: 0.3em 0.4em;
+  }
+  #freestyle {
+    bottom: calc(var(--pad) + 51px);
+  }
+  #freestyle.rack button {
+    height: clamp(32px, 5.45vh, 42px);
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  #freestyle.rack button {
+    height: 31px;
+  }
+  #msg .combo {
+    white-space: normal;
+    line-height: 1.17;
+    max-width: 94vw;
+  }
+}
+/* Athlete locker and discipline selector */
+.links {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  gap: clamp(12px, 1.2vw, 23px);
+  margin: 1.65vh 0 0 1.1%;
+}
+#hero .links button {
+  width: 100%;
+  height: clamp(39px, 5.8vh, 70px);
+  font-size: clamp(16px, min(1.64vw, 2.44vh), 28px);
+  margin: 0;
+  gap: 0.4em;
+  background: #061a31ca;
+}
+#hero .links button:hover {
+  background: #164264;
+}
+#modeGlyph {
+  color: #7df8eb;
+}
+#modeGlyph svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+#modeName {
+  font-weight: 700;
+}
+#modes {
+  position: absolute;
+  inset: 0;
+  background: #051932a8;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+#modes section {
+  position: relative;
+  background: linear-gradient(140deg, #113658, #081a31 65%);
+  border: 1px solid #83c1dc88;
+  border-top: 4px solid var(--hot);
+  box-shadow: 0 40px 110px #02142775;
+  border-radius: 14px;
+  width: min(94vw, 690px);
+  max-height: 95dvh;
+  padding: clamp(16px, 3.4vh, 38px);
+  overflow: auto;
+}
+#backModes {
+  position: absolute;
+  right: 4%;
+  top: 3vh;
+  font-size: 17px;
+  width: 32px;
+  height: 32px;
+}
+#modesTitle {
+  font-size: clamp(34px, 6vh, 65px);
+  margin: 0 0 2.2vh;
+}
+#modeList {
+  display: grid;
+  gap: clamp(6px, 1.25vh, 14px);
+}
+#modeList button {
+  display: flex;
+  align-items: center;
+  padding: clamp(10px, 1.9vh, 20px);
+  gap: clamp(9px, 2.1vw, 20px);
+  border-radius: 9px;
+  background: #24466888;
+  border: 1px solid #b9daf642;
+  text-align: left;
+}
+#modeList button[aria-pressed='true'] {
+  background: linear-gradient(100deg, #124862, #16415d80);
+  border-color: #64ffd8;
+  box-shadow: inset 4px 0 #49f4d9;
+}
+#modeList svg {
+  width: clamp(24px, 5vh, 46px);
+  height: clamp(24px, 5vh, 46px);
+  color: #5bf5df;
+}
+#modeList button:nth-child(2) svg {
+  color: #ffbe39;
+}
+#modeList button:nth-child(3) svg {
+  color: #cf91ff;
+}
+#modeList button:nth-child(4) svg {
+  color: #6fcaff;
+}
+#modeList button:nth-child(5) svg {
+  color: #ff6942;
+}
+#modeList b {
+  font: italic 900 clamp(21px, 3vh, 34px) / 1 Race;
+  text-transform: uppercase;
+}
+#modeList small {
+  display: block;
+  font: 700 clamp(12px, 1.8vh, 17px) / 1.26 Base;
+  color: #c7dff2;
+  margin-top: 5px;
+}
+#modeList strong {
+  white-space: nowrap;
+  margin-left: auto;
+  text-align: right;
+  font: 700 clamp(15px, 2.6vh, 26px) Sport;
+}
+#modeHelp {
+  color: #71f6d7;
+}
+#objective {
+  position: absolute;
+  left: var(--side);
+  bottom: var(--pad);
+  background: #051933d9;
+  border: 1px solid #c2ebff66;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  overflow: hidden;
+  padding: 0.8em 1em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font: 700 clamp(15px, 2vh, 27px) / 1.2 Sport;
+}
+#objective b {
+  font: italic 900 1.35em/1 Race;
+  letter-spacing: 0.03em;
+}
+#objective i {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  bottom: 0;
+  background: #33fcd1;
+}
+#objective.urgent i {
+  background: var(--hot);
+}
+#objective.urgent b {
+  color: #ff9663;
+}
+[data-tier='Common'] {
+  --tier: #c1d1df;
+}
+[data-tier='Rare'] {
+  --tier: #50ceff;
+}
+[data-tier='Epic'] {
+  --tier: #dc94ff;
+}
+[data-tier='Legendary'] {
+  --tier: #ffbb3d;
+}
+.item[data-tier] {
+  box-shadow: inset 0 -3px 0 var(--tier);
+}
+.item[data-tier][aria-pressed='true'] {
+  box-shadow:
+    inset 0 -3px 0 var(--tier),
+    inset 0 0 0 1px #ff7447;
+}
+#description strong {
+  color: var(--tier);
+  text-transform: uppercase;
+  font: 700 1.05em Sport;
+  letter-spacing: 0.055em;
+  padding: 0 0.6em 0 0;
+  margin-right: 0.62em;
+  border-right: var(--thin);
+}
+#resetLook {
+  color: #b7d3ea;
+  font: 700 clamp(14px, 2.1vh, 21px) Sport;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.53em 0.8em;
+  border: var(--thin);
+  border-radius: 6px;
+}
+#done {
+  min-width: 35%;
+  font-size: clamp(19px, 2.71vh, 32px);
+  height: clamp(37px, 5.8vh, 65px);
+  margin-right: 5px;
+}
+@media (max-width: 980px) {
+  #objective {
+    font-size: 13px;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #done {
+    height: 5.06vh;
+  }
+  #resetLook {
+    font-size: 13px;
+  }
+  #hero .links button {
+    font-size: clamp(14px, 4.1vw, 20px);
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    gap: 13px;
+    margin-left: 11px;
+  }
+  #expandBtn {
+    display: none;
+  }
+  #modeList b {
+    font-size: 21px;
+  }
+  #modeList button {
+    padding: 1.65vh 10px;
+  }
+  #modeList small {
+    font-size: 12px;
+  }
+  #modes section {
+    padding: 18px 13px;
+  }
+  #objective {
+    font-size: 12px;
+    padding: 0.8em 0.64em;
+    gap: 0.56em;
+  }
+  #objective b {
+    font-size: 1.25em;
+  }
+  #hero .links {
+    gap: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .brand {
+    display: none;
+  }
+  nav {
+    margin: 0;
+    gap: 10px;
+  }
+  nav button {
+    font-size: 16px;
+  }
+  #objective {
+    font-size: 11px;
+  }
+  #modes section {
+    padding: 14px 10px;
+  }
+  #modeList strong {
+    font-size: 13px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #objective {
+    font-size: 10px;
+    padding: 0.68em 0.7em;
+  }
+  #hero .links button {
+    height: 32px;
+    font-size: 14px;
+  }
+}
+
+#panel .row {
+  position: sticky;
+  bottom: -1px;
+  z-index: 2;
+  padding: 9px 3px 5px;
+  background: linear-gradient(transparent 0%, #0b203a 14%, #0b203a 100%);
+}
+@media (max-height: 635px) and (orientation: portrait) {
+  #done {
+    height: 5.2vh;
+    font-size: 16px;
+  }
+}
+
+/* One inventory layout for both screens. The controls stay in the same
+   place when taking a preview from Locker to Shop. */
+#rack {
+  width: min(41.5vw, 700px);
+  left: calc(var(--left) - 1.6vw);
+  padding: 0 7px 8px;
+  bottom: 0;
+  scrollbar-width: thin;
+}
+#closetTop,
+#infoLine,
+#buyRow,
+#subtabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#closetTop {
+  margin-bottom: 0.55vh;
+}
+#collected,
+#progress {
+  color: #cbe0f2;
+  text-transform: uppercase;
+  font: 700 clamp(14px, 2.15vh, 22px) / 1 Sport;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+#categories {
+  justify-content: space-between;
+  gap: 0.28em;
+  margin: 0 0 1.3vh;
+}
+#categories button {
+  font-size: clamp(13px, min(1.52vw, 2.54vh), 25px);
+  padding: 0.5em 0.22em;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+#categories button:hover {
+  color: white;
+}
+#stock.locker #categories button[aria-pressed='true'] {
+  border-color: #67fbe0;
+}
+#subtabs {
+  gap: 6px;
+  margin-bottom: 1.4vh;
+}
+#subtabs button {
+  border-radius: 5px;
+  background: #133354d9;
+  color: #cbe0f2;
+  border: 1px solid #aac7de59;
+  flex: 1;
+  font: 700 clamp(13px, min(1.4vw, 2.14vh), 22px) Sport;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  height: clamp(33px, 5vh, 60px);
+}
+#subtabs button[aria-pressed='true'] {
+  border-color: #5dffe5;
+  background: #114755;
+  color: #78ffec;
+}
+#items {
+  gap: clamp(5px, 0.85vh, 11px);
+}
+#items .item {
+  height: min(13.65vh, 12.1vw, 170px);
+  font-size: clamp(12px, min(1.4vw, 2.12vh), 24px);
+  gap: 0.22em;
+  padding: 0.24em 0.04em 0.38em;
+}
+#items[data-category='set'] .item {
+  height: min(12.46vh, 11.6vw, 160px);
+}
+#stock.locker .item[aria-pressed='true'] {
+  border-color: #79fff0;
+  background: linear-gradient(125deg, #155165, #0c2e4b);
+  box-shadow:
+    inset 0 -3px var(--tier, #60f5e7),
+    inset 0 0 0 1px #64f2de;
+}
+#items .kitCard {
+  font-size: clamp(12px, min(1.31vw, 2.08vh), 22px);
+  border-bottom: 2px solid #4d8fba;
+}
+.item.kitCard span:not(.art) {
+  color: #a7cbe6;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+}
+.item.kitCard b {
+  font: inherit;
+  letter-spacing: 0.03em;
+  color: white;
+}
+#items .empty {
+  color: #99bcd6;
+  padding: 0.42em;
+}
+.art.model {
+  background-image: var(--gear);
+  background-size: 1200% 600%;
+  background-repeat: no-repeat;
+}
+.art.accessory {
+  background-image: var(--collection);
+  background-size: 1200% 800%;
+  background-repeat: no-repeat;
+}
+#items .combo {
+  position: relative;
+  width: auto;
+  aspect-ratio: 1.45;
+  display: block;
+}
+#items .combo .art {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  filter: none;
+}
+#items .combo .model {
+  left: auto;
+  right: -9%;
+  transform: rotate(-11deg) scale(1.1);
+}
+#items .combo .accessory {
+  left: -10%;
+}
+#details {
+  padding: 0 2px;
+}
+#description {
+  min-height: 0;
+  margin: 0;
+  font-size: clamp(12px, 1.88vh, 21px);
+  line-height: 1.25;
+}
+#description b {
+  color: #fff;
+  font: 700 1.28em/1 Sport;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+#infoLine {
+  margin: 1.4vh 0;
+  min-height: 2.8vh;
+  gap: 0.5em;
+}
+#kitParts {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 1.55vh;
+}
+#kitParts button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #88afd157;
+  background: #092440c9;
+  border-radius: 5px;
+  padding: 0.36em 0 0.4em;
+  gap: 0.36em;
+  font: 700 clamp(11px, min(1.16vw, 1.93vh), 21px) / 1 Sport;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+#kitParts button:hover {
+  background: #224d77;
+}
+#kitParts small {
+  display: flex;
+  align-items: center;
+  font-size: 1em;
+  gap: 0.18em;
+  color: #ffdc8d;
+}
+#kitParts em {
+  display: none;
+  font: inherit;
+  color: #b7d9f3;
+}
+#kitParts small:has([href='#check']) {
+  color: #7afbdc;
+}
+#kitParts .art {
+  display: block;
+  height: clamp(24px, 4.4vh, 56px);
+  width: auto;
+  aspect-ratio: 1;
+}
+#kitParts .empty {
+  color: #a6c6e2;
+  padding: 0.24em;
+}
+#buyRow {
+  gap: 12px;
+  padding: 0 4px;
+}
+#buyRow button {
+  height: clamp(38px, 6vh, 68px);
+  margin: 0;
+}
+#buyRow #done {
+  flex: 1;
+  min-width: 0;
+  max-width: 36%;
+  font-size: clamp(17px, 2.4vh, 27px);
+  background: #152e49bf;
+}
+#buyRow #purchase {
+  flex: 2;
+  min-width: 0;
+  font-size: clamp(17px, 2.62vh, 29px);
+  padding: 0 0.28em;
+  gap: 0.39em;
+}
+#buyRow #purchase:disabled:has([href='#check']) {
+  color: #8dfce0;
+}
+#feedback {
+  line-height: 1.24;
+  margin: 0.85vh 0;
+  font-size: clamp(12px, 1.78vh, 22px);
+}
+#resetLook {
+  padding: 0 1.4em;
+}
+@media (max-width: 990px) and (orientation: landscape) {
+  #rack {
+    left: 2.2vw;
+    width: 46vw;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .shopping #backdrop {
+    background: linear-gradient(
+      0deg,
+      #051931 0%,
+      #113453 53%,
+      #b2cce1 61%,
+      transparent 69%,
+      #0d284878 100%
+    );
+  }
+  .shopping #world {
+    top: calc(var(--pad) + var(--head));
+    height: calc(40% - var(--pad) - var(--head));
+  }
+  #rotation {
+    top: 22%;
+  }
+  #rack {
+    top: 40.2%;
+    left: var(--side);
+    width: calc(100% - var(--side) * 2);
+    padding: 0 1px 3vh;
+  }
+  #closetTop {
+    display: none;
+  }
+  #categories {
+    margin: 0 0 0.9vh;
+    gap: 0;
+  }
+  #categories button {
+    padding: 0.52em 0.12em;
+    font-size: clamp(13px, min(3.95vw, 2.27vh), 24px);
+    letter-spacing: 0.035em;
+    color: #bbd3ea;
+  }
+  #subtabs {
+    margin: 0 0 1vh;
+    gap: 5px;
+  }
+  #subtabs button {
+    height: clamp(30px, 4.82vh, 60px);
+    font-size: clamp(12px, min(3.71vw, 2.1vh), 22px);
+  }
+  #items {
+    gap: clamp(4px, 0.72vh, 8px);
+  }
+  #items .item,
+  #items .kitCard {
+    height: 10.8vh;
+    font-size: clamp(11px, min(3.57vw, 1.91vh), 23px);
+  }
+  #items[data-category='set'] .item {
+    height: 9.13vh;
+    padding: 0.14em 0.02em 0.3em;
+    gap: 0.14em;
+  }
+  #items[data-category='set'] .art.combo {
+    height: 55%;
+  }
+  #infoLine {
+    margin: 0.85vh 0;
+    min-height: 2.43vh;
+  }
+  #progress {
+    font-size: clamp(12px, 1.8vh, 18px);
+  }
+  #description,
+  #feedback {
+    font-size: clamp(11px, 1.59vh, 19px);
+  }
+  #kitParts {
+    gap: 3px;
+    margin-bottom: 1.1vh;
+  }
+  #kitParts .art {
+    height: 3.36vh;
+  }
+  #kitParts button {
+    font-size: clamp(10px, min(2.68vw, 1.6vh), 17px);
+    gap: 0.28em;
+    letter-spacing: 0;
+  }
+  #buyRow button {
+    height: clamp(33px, 5.55vh, 69px);
+  }
+  #buyRow #purchase {
+    font-size: clamp(15px, min(4.7vw, 2.58vh), 27px);
+  }
+  #buyRow #done {
+    font-size: clamp(13px, min(4.06vw, 2.4vh), 24px);
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #rack {
+    top: calc(var(--head) + var(--pad) + 3px);
+    width: 48.6vw;
+    left: 1.4vw;
+    padding: 0 2px 5px;
+  }
+  #closetTop {
+    display: none;
+  }
+  #categories {
+    margin: 0 0 1.1vh;
+  }
+  #categories button {
+    font-size: clamp(11px, min(1.92vw, 3.8vh), 17px);
+    padding: 0.29em 0.05em;
+    letter-spacing: 0.01em;
+  }
+  #subtabs {
+    margin-bottom: 1.1vh;
+  }
+  #subtabs button {
+    height: 7.6vh;
+    font-size: clamp(11px, 3.15vh, 17px);
+  }
+  #items {
+    gap: 1vh;
+  }
+  #items .item,
+  #items .kitCard,
+  #items[data-category='set'] .item {
+    height: 15vh;
+    font-size: clamp(10px, min(1.63vw, 3.14vh), 17px);
+    gap: 0.1em;
+    padding: 0.18em 0 0.33em;
+  }
+  #items[data-category='set'] .item {
+    height: 13.1vh;
+  }
+  #description,
+  #feedback,
+  #progress {
+    font-size: clamp(10px, 2.8vh, 14px);
+  }
+  #infoLine {
+    margin: 1vh 0;
+    min-height: 0;
+  }
+  #kitParts {
+    gap: 3px;
+    margin-bottom: 1vh;
+  }
+  #kitParts button {
+    font-size: clamp(9px, min(1.32vw, 2.61vh), 14px);
+    gap: 0.22em;
+    padding: 0.42em 0;
+    letter-spacing: 0;
+  }
+  #kitParts .art {
+    display: none;
+  }
+  #kitParts em {
+    display: inline;
+  }
+  #buyRow button {
+    height: 8.4vh;
+  }
+  #buyRow #purchase,
+  #buyRow #done {
+    font-size: clamp(13px, 3.76vh, 20px);
+  }
+  .shopping #world {
+    width: 50%;
+    height: calc(100% - var(--head) - var(--pad) - 12vh);
+  }
+}

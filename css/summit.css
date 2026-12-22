@@ -1,0 +1,1065 @@
+/* Summit menu. The track HUD keeps its own contrast and input layout. */
+:root {
+  --acid: #e3fb32;
+  --polar: #071930;
+  --glass: rgba(6, 22, 44, 0.76);
+  --frost: 1px solid #dbf3ff55;
+}
+body:not(.racing) {
+  --hot: var(--acid);
+}
+body:not(.racing):not(.shopping) {
+  --gutter: clamp(28px, 4.6vw, 108px);
+  --side: max(env(safe-area-inset-left), env(safe-area-inset-right), var(--gutter));
+  --pad: max(calc(env(safe-area-inset-top) + 8px), clamp(20px, 3.9vh, 68px));
+  --head: clamp(42px, 5.6vh, 76px);
+}
+button:focus-visible,
+a:focus-visible {
+  outline-color: #efff82;
+}
+#settingsBtn,
+.shopping #tab-play svg {
+  display: none;
+}
+body:not(.racing):not(.shopping) #settingsBtn {
+  display: flex;
+}
+body:not(.racing):not(.shopping) #backdrop {
+  background-position: 50% 18%;
+  background-size: cover;
+  background-color: #041a30;
+}
+body:not(.shopping) #backdrop:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  display: block;
+  background:
+    linear-gradient(90deg, #0114298a, #0118363d 35%, transparent 60%),
+    linear-gradient(0deg, #01152dc7, transparent 24%, transparent 82%, #0117374f);
+}
+body:not(.shopping) #navigation {
+  height: 100%;
+}
+body:not(.shopping) .brand {
+  width: calc(1.71 * var(--head));
+  height: 92%;
+  filter: drop-shadow(0 2px 8px #02122844);
+}
+body:not(.shopping) nav {
+  height: 61%;
+  gap: clamp(26px, 3vw, 75px);
+  margin-left: 2.1vw;
+  padding-left: 2.35vw;
+}
+body:not(.shopping) nav button {
+  font: 700 clamp(20px, min(1.62vw, 2.65vh), 36px) / 1 Sport;
+  letter-spacing: 0.085em;
+  gap: 0.48em;
+  color: #edf8ff;
+  position: relative;
+}
+body:not(.shopping) nav button svg {
+  width: 1em;
+  height: 1em;
+}
+body:not(.shopping) nav button:after {
+  left: -5%;
+  width: 110%;
+  height: 3px;
+  bottom: -4px;
+  box-shadow: 0 0 15px #dbff3a66;
+}
+body:not(.shopping) nav button[aria-pressed='true'],
+body:not(.shopping) nav button:hover {
+  color: var(--acid);
+}
+body:not(.shopping) #tab-play svg {
+  width: 0.72em;
+  height: 0.72em;
+}
+body:not(.racing):not(.shopping) .actions {
+  gap: clamp(8px, 0.8vw, 19px);
+}
+body:not(.racing):not(.shopping) .actions > * {
+  box-shadow:
+    0 4px 10px #001d3521,
+    inset 0 1px 0 #c7eeff19;
+  backdrop-filter: blur(11px);
+  border: 1px solid #ebf8ff59;
+  background: #03172ebf;
+}
+body:not(.racing):not(.shopping) .wallet {
+  padding: 0 0.74em 0 0.48em;
+  margin-right: 0.33em;
+  gap: 0.39em;
+  font-size: calc(var(--head) * 0.5);
+  min-width: calc(var(--head) * 1.92);
+  border-radius: 9px;
+}
+body:not(.racing):not(.shopping) .actions button {
+  border-radius: 9px;
+}
+body:not(.racing):not(.shopping) .actions button:hover {
+  color: var(--acid);
+  background: #082641;
+  border-color: #d8f7ff9c;
+}
+#settingsBtn:hover svg {
+  transform: rotate(35deg);
+}
+#settingsBtn svg {
+  transition: transform 0.3s;
+}
+#home {
+  --hero: min(39.4vw, 65vh, 900px);
+  --control: clamp(302px, min(29.6vw, 50.7vh), 710px);
+}
+#hero {
+  position: absolute;
+  left: calc(var(--side) + 1.6vw);
+  top: 49.5%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: var(--hero);
+}
+#hero h1 {
+  width: 100%;
+  margin: 0;
+  transform: translateX(-3%) rotate(-4deg);
+  filter: drop-shadow(0 8px 14px #02142730);
+}
+#hero h1 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.launch {
+  width: var(--control);
+  margin-left: 0.5vw;
+}
+.bestLine {
+  display: flex;
+  align-items: center;
+  gap: 0.66em;
+  font: 700 clamp(15px, min(1.35vw, 2.2vh), 32px) / 1 Sport;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 6px #00213d;
+  margin: clamp(18px, 3.6vh, 64px) 0 clamp(16px, 3vh, 58px);
+  white-space: nowrap;
+}
+.bestLine svg {
+  color: var(--acid);
+  width: 1.23em;
+  height: 1.23em;
+}
+.bestLine strong {
+  letter-spacing: 0.025em;
+  font-size: 1.23em;
+  line-height: 1;
+  border-left: 1px solid #fff6;
+  padding-left: 0.67em;
+  text-transform: none;
+}
+.bestLine i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #eefaff8c, #e7f4ff12);
+  margin-left: 0.2em;
+  position: relative;
+}
+.bestLine i:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -5px;
+  width: 18px;
+  height: 11px;
+  background: repeating-linear-gradient(90deg, #e3f8ff99 0 3px, transparent 3px 7px);
+  transform: skewX(-27deg);
+}
+#modeRail,
+#play {
+  display: flex;
+  align-items: center;
+  transform: skew(-8deg);
+  height: clamp(62px, 8.6vh, 125px);
+  width: 100%;
+  border-radius: 8px;
+  font: italic 900 clamp(24px, min(2.31vw, 3.45vh), 54px) / 1 Race;
+}
+#modeRail {
+  background: linear-gradient(110deg, #071c38eb, #061a32be);
+  backdrop-filter: blur(14px);
+  border: var(--frost);
+  box-shadow:
+    inset 0 1px #fff1,
+    0 6px 14px #05183025;
+}
+#modeRail button {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  border-radius: 6px;
+}
+#modeRail button:hover {
+  background: #d6edff15;
+  color: var(--acid);
+}
+#modeRail button:active {
+  background: #e3fb3226;
+}
+#prevMode,
+#nextMode {
+  width: 17%;
+  min-width: 44px;
+  font-size: 0.85em;
+}
+#prevMode svg {
+  transform: skewX(8deg) rotate(180deg);
+}
+#nextMode svg {
+  transform: skewX(8deg);
+}
+#prevMode:hover svg {
+  translate: -2px;
+}
+#nextMode:hover svg {
+  translate: 2px;
+}
+#pickMode {
+  position: relative;
+  flex: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+#pickMode:before,
+#pickMode:after {
+  content: '';
+  height: 41%;
+  width: 1px;
+  position: absolute;
+  top: 30%;
+  left: 0;
+  background: #dceeff42;
+}
+#pickMode:after {
+  left: auto;
+  right: 0;
+}
+#modeGlyph {
+  color: var(--acid);
+  font-size: 1.24em;
+  transform: skew(8deg);
+}
+.modeCopy {
+  display: grid;
+  gap: 0.13em;
+  text-align: left;
+  transform: skew(8deg);
+}
+.modeCopy small,
+.mapLabel small {
+  font: 900 max(10px, 0.385em) / 1.13 Base;
+  letter-spacing: 0.18em;
+  color: #bcd2e8;
+  text-transform: uppercase;
+}
+#modeName {
+  font: inherit;
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+#play {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: flex-start;
+  margin: clamp(11px, 1.68vh, 28px) 0 0 -3%;
+  padding: 0 6% 0 9%;
+  gap: 0.48em;
+  background: linear-gradient(105deg, #e8ff3e, #d5f725);
+  color: #05182d;
+  text-transform: uppercase;
+  letter-spacing: 0.018em;
+  height: clamp(68px, 9.55vh, 152px);
+  font-size: clamp(32px, min(3.14vw, 4.86vh), 82px);
+  box-shadow:
+    inset 0 2px #fff8,
+    inset 0 -4px #7ca61c75,
+    0 8px 30px #041c3833;
+  transition:
+    translate 0.18s,
+    filter 0.18s,
+    box-shadow 0.18s;
+}
+#play b {
+  transform: skewX(8deg);
+  white-space: nowrap;
+}
+#play .go {
+  transform: skewX(8deg);
+  font-size: 0.61em;
+}
+#play .rushLines {
+  margin-left: auto;
+  width: 1.45em;
+  height: 1em;
+  transform: skewX(8deg);
+  transition: translate 0.2s;
+}
+.rushLines path:first-child {
+  opacity: 0.15;
+}
+.rushLines path:nth-child(2) {
+  opacity: 0.38;
+}
+.rushLines path:last-child {
+  opacity: 0.95;
+}
+#play:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, #fff8, transparent);
+  inset: 0 auto 0 -55%;
+  width: 48%;
+  transform: skew(-23deg);
+  transition: left 0.46s;
+}
+#play:hover:before {
+  left: 110%;
+}
+#play:hover {
+  translate: 1px -3px;
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 2px #fffc,
+    inset 0 -4px #7ca61c75,
+    0 5px 32px #def53645;
+}
+#play:hover .rushLines {
+  translate: 6px;
+}
+#play:active {
+  translate: 0 2px;
+}
+#basecamp {
+  bottom: max(env(safe-area-inset-bottom), 4.4vh);
+  left: var(--side);
+  right: var(--side);
+  align-items: end;
+  justify-content: space-between;
+}
+#basecamp button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #fff;
+}
+#basecamp #more {
+  flex: none;
+  justify-content: center;
+  min-height: 44px;
+  letter-spacing: 0.092em;
+  font: 700 clamp(17px, min(1.4vw, 2.3vh), 34px) / 1 Sport;
+  text-shadow: 0 2px 5px #07182d;
+}
+#more svg {
+  width: 1.6em;
+  height: 1.5em;
+}
+#more kbd {
+  background: #0b274761;
+  font: 700 0.79em/1 Sport;
+  border: 1px solid #fff8;
+  color: white;
+  border-radius: 4px;
+  min-width: 1.48em;
+  height: 1.5em;
+  margin-left: 0.2em;
+  padding: 0 0.31em;
+}
+#basecamp #more:hover {
+  color: var(--acid);
+}
+.mobile #more kbd {
+  display: none;
+}
+#basecamp #openMap {
+  margin: 0;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: space-between;
+  border-radius: 9px;
+  box-shadow:
+    0 5px 22px #02132526,
+    inset 0 1px #fff1;
+  border: 1px solid #dbf0ff6e;
+  background: linear-gradient(105deg, #051b35fa, #0f3964df);
+  font: italic 900 clamp(22px, min(2.06vw, 3.2vh), 54px) / 1 Race;
+  width: 9.6em;
+  height: 3.08em;
+  padding: 0 0.74em 0 0.92em;
+  transition:
+    translate 0.15s,
+    border-color 0.15s;
+}
+#basecamp .mapArt {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.mapArrow {
+  align-self: flex-end;
+  margin-bottom: 0.55em;
+  width: 0.85em;
+  height: 0.85em;
+  transform: rotate(-38deg);
+  stroke-width: 3px;
+  color: white;
+  filter: drop-shadow(1px 1px 2px #01162e);
+}
+#basecamp .mapLabel {
+  display: grid;
+  text-align: left;
+  gap: 0.23em;
+  text-shadow: 0 2px 6px #012;
+}
+#basecamp .mapLabel b {
+  letter-spacing: 0.04em;
+}
+.mapLabel small {
+  color: #c4ddf2;
+  font-size: max(10px, 0.39em);
+  display: flex;
+  gap: 0.38em;
+  align-items: center;
+}
+.mapLabel small svg {
+  font-size: 1.2em;
+  color: var(--acid);
+}
+#basecamp #openMap:hover {
+  border-color: var(--acid);
+  translate: 0 -3px;
+}
+#openMap:hover .trailRoute {
+  animation: dash 1s linear infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: 24;
+  }
+}
+/* Keep the same controls, record data and gear colors in secondary views. */
+body:not(.racing) .cta {
+  color: var(--polar);
+  background: var(--acid);
+}
+body:not(.racing) .cta:enabled:hover {
+  background: #f0ff85;
+}
+body:not(.racing) .cta:disabled {
+  background: #627992;
+  color: #e7f3ff;
+}
+body:not(.racing) nav button[aria-pressed='true'],
+#categories button[aria-pressed='true'] {
+  color: var(--acid);
+}
+@media (hover: hover) {
+  #modeList button[aria-pressed='false']:hover {
+    background: #204869;
+    border-color: #c7f5ff;
+  }
+}
+#modeList button[aria-pressed='true'] {
+  background: linear-gradient(100deg, #2c454b, #16355b);
+  border-color: var(--acid);
+  box-shadow: inset 4px 0 var(--acid);
+}
+#modeList button:first-child svg {
+  color: var(--acid);
+}
+#panel,
+#trailMap section,
+#modes section,
+#settingsPanel {
+  background: linear-gradient(138deg, #102e4def, #061527fa);
+  border-radius: 14px;
+  box-shadow: 0 25px 80px #03112466;
+}
+#settingsPanel {
+  margin: auto;
+  color: white;
+  width: min(420px, 93%);
+  max-height: 92dvh;
+  padding: clamp(18px, 4.5vw, 32px);
+  border: 1px solid #b2e4ff5c;
+  border-top: 4px solid var(--acid);
+  overflow: auto;
+}
+#settingsPanel::backdrop {
+  background: #031124a6;
+  backdrop-filter: blur(9px);
+}
+#settingsPanel form {
+  float: right;
+}
+#settingsPanel form button {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  width: 38px;
+  font-size: 19px;
+}
+#settingsPanel h2 {
+  font-size: clamp(36px, 6vh, 57px);
+  margin-bottom: 0.4em;
+}
+#settingsPanel [data-pref] {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 1.04em 0;
+  border-top: 1px solid #dfebfa26;
+  font-size: clamp(13px, 3.6vw, 16px);
+}
+#settingsPanel [data-pref]:hover {
+  color: var(--acid);
+}
+#settingsPanel [data-pref] svg {
+  font-size: 1.25em;
+}
+#settingsPanel [data-pref] b {
+  margin-left: auto;
+  min-width: 3.8em;
+  background: #33516d;
+  padding: 0.31em 0.6em;
+  border-radius: 6px;
+  font-size: 0.94em;
+}
+#settingsPanel [aria-pressed='true'] b {
+  color: var(--polar);
+  background: var(--acid);
+}
+/* Keep some of the sunlit powder under the title and the tips of both skis. */
+#basecamp .mapArt {
+  mask-image: linear-gradient(90deg, transparent 27%, #0006 50%, black 66%);
+}
+
+.snowfall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 84%, transparent);
+}
+.snowfall i {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  background: #fff;
+  opacity: var(--ice);
+  border-radius: 50%;
+  animation: fall var(--fall) linear var(--start) infinite;
+  box-shadow: 0 0 3px #fff6;
+}
+body:not(.snowOn) .snowfall {
+  display: none;
+}
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -6vh, 0);
+  }
+  100% {
+    transform: translate3d(-15vw, 104vh, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #home:not([hidden]) h1 {
+    animation: carve 0.4s ease-out;
+  }
+  #home:not([hidden]) .launch {
+    animation: rise 0.43s ease-out;
+  }
+  @keyframes carve {
+    from {
+      opacity: 0;
+      transform: translate(-8%, 5%) rotate(-4deg);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 9px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  #openMap:hover .trailRoute {
+    animation: none;
+  }
+}
+@media (max-aspect-ratio: 13/10) {
+  body:not(.racing):not(.shopping) #backdrop {
+    background-position: 65% top;
+  }
+  #home {
+    --hero: min(46vw, 62vh);
+    --control: clamp(288px, min(36vw, 48.6vh), 600px);
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  body:not(.racing):not(.shopping) #backdrop {
+    background-position: 50% 5%;
+  }
+  #home {
+    --hero: min(68vh, 36vw);
+    --control: 51.5vh;
+  }
+}
+@media (max-width: 1000px) and (min-aspect-ratio: 11/10) {
+  body:not(.racing):not(.shopping) {
+    --gutter: 3.7vw;
+    --head: clamp(34px, 6vh, 48px);
+    --pad: 3.5vh;
+  }
+  body:not(.shopping) nav {
+    gap: 2.6vw;
+  }
+  body:not(.shopping) nav button {
+    font-size: clamp(17px, 2.25vw, 21px);
+  }
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 654px) {
+  #home {
+    --hero: min(39vw, 62vh);
+    --control: min(39vw, 53vh);
+  }
+  #hero {
+    top: 50%;
+  }
+  #modeRail,
+  #play {
+    height: 9.7vh;
+    font-size: 3.8vh;
+    border-radius: 5px;
+  }
+  #play {
+    height: 10.5vh;
+    font-size: 5vh;
+    margin-top: 1.85vh;
+  }
+  .bestLine {
+    font-size: clamp(12px, 2.58vh, 17px);
+    margin: 3vh 0 2.6vh;
+  }
+  .modeCopy small {
+    font-size: clamp(8px, 1.8vh, 11px);
+  }
+  #prevMode,
+  #nextMode {
+    min-width: 0;
+    width: 18%;
+  }
+  #basecamp {
+    bottom: 3vh;
+  }
+  #basecamp #more {
+    font-size: clamp(13px, 3vh, 17px);
+    min-height: 8vh;
+  }
+  #basecamp #openMap {
+    font-size: clamp(17px, 4.1vh, 22px);
+  }
+  #basecamp .mapLabel small {
+    font-size: clamp(8px, 1.8vh, 10px);
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) {
+  body:not(.racing):not(.shopping) {
+    --gutter: 4vw;
+    --head: clamp(30px, 8.7vh, 42px);
+    --pad: max(2.8vh, env(safe-area-inset-top));
+  }
+  body:not(.shopping) nav button {
+    font-size: clamp(14px, 3.9vh, 18px);
+  }
+  body:not(.shopping) nav button:after {
+    bottom: -1px;
+    height: 2px;
+  }
+  body:not(.shopping) nav {
+    gap: 2.3vw;
+  }
+  body:not(.racing):not(.shopping) .actions {
+    gap: 5px;
+  }
+  #home {
+    --hero: min(39vw, 57vh);
+    --control: min(40vw, 58vh);
+  }
+  #hero {
+    top: 51%;
+  }
+  #play {
+    font-size: 5.2vh;
+    height: 11.5vh;
+  }
+  #modeRail {
+    height: 10.75vh;
+    font-size: 4.25vh;
+  }
+  #basecamp #openMap {
+    font-size: 4.35vh;
+  }
+  #basecamp {
+    bottom: max(2.5vh, env(safe-area-inset-bottom));
+  }
+  .bestLine {
+    margin: 3.1vh 0 2.1vh;
+    font-size: 2.85vh;
+  }
+  .bestLine i:after {
+    display: none;
+  }
+}
+@media (max-width: 705px) and (min-aspect-ratio: 11/10) {
+  body:not(.shopping) nav button svg {
+    display: none;
+  }
+  body:not(.shopping) nav {
+    margin-left: 2vw;
+    padding-left: 2vw;
+  }
+  body:not(.racing):not(.shopping) {
+    --head: min(7.9vh, 34px);
+    --gutter: 3vw;
+  }
+  #expandBtn {
+    display: none;
+  }
+  #basecamp #openMap {
+    font-size: min(4.2vh, 19px);
+  }
+}
+@media (max-width: 535px) and (min-aspect-ratio: 11/10) {
+  body:not(.shopping) .brand {
+    display: none;
+  }
+  body:not(.shopping) nav {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    gap: 3vw;
+  }
+  body:not(.shopping) nav button {
+    font-size: 3.45vw;
+  }
+  #modeRail,
+  #play {
+    font-size: 3.55vw;
+  }
+  #play {
+    font-size: 4.4vw;
+  }
+  .bestLine {
+    font-size: 2.45vw;
+  }
+  #basecamp #more {
+    font-size: 3vw;
+  }
+  #basecamp #openMap {
+    font-size: 3.6vw;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  body:not(.racing):not(.shopping) {
+    --gutter: 5.7vw;
+    --head: clamp(38px, 5.1vh, 62px);
+    --pad: max(2.9vh, calc(env(safe-area-inset-top) + 4px));
+  }
+  body:not(.racing):not(.shopping) #backdrop {
+    background-color: #061a31;
+    background-size: auto 72%;
+    background-position: 86% 4.6vh;
+  }
+  body:not(.shopping) #backdrop:after {
+    background:
+      linear-gradient(0deg, #04152b 0%, #061c38 35%, #052043af 44%, #0421492b 58%, transparent 71%),
+      linear-gradient(90deg, #0318326b, transparent 64%),
+      linear-gradient(180deg, #02162e 4.65vh, #02162e29 16%, transparent 28%);
+  }
+  body:not(.shopping) nav button {
+    font-size: clamp(17px, 2.6vw, 25px);
+  }
+  body:not(.shopping) nav {
+    gap: 3vw;
+  }
+  body:not(.shopping) .brand {
+    width: calc(var(--head) * 1.43);
+  }
+  #home {
+    --hero: min(65vw, 43.5vh);
+    --control: min(58vw, 43.5vh);
+  }
+  #hero {
+    top: auto;
+    bottom: max(14.4vh, calc(env(safe-area-inset-bottom) + 100px));
+    left: calc(var(--side) + 1vw);
+    transform: none;
+  }
+  #hero h1 {
+    width: var(--hero);
+    margin-left: -1%;
+  }
+  .launch {
+    margin-left: 1vw;
+  }
+  .bestLine {
+    margin: 3vh 0 2.2vh;
+    font-size: min(2.1vh, 2.5vw);
+  }
+  #modeRail {
+    height: 7.4vh;
+    font-size: 2.9vh;
+  }
+  #play {
+    height: 8.4vh;
+    font-size: 4.25vh;
+    margin-top: 1.3vh;
+  }
+  #basecamp {
+    bottom: max(3.45vh, calc(env(safe-area-inset-bottom) + 9px));
+    align-items: center;
+  }
+  #basecamp #more {
+    font-size: min(2.2vh, 2.7vw);
+  }
+  #basecamp #openMap {
+    font-size: min(2.6vh, 3vw);
+  }
+}
+@media (max-aspect-ratio: 7/10) {
+  body:not(.racing):not(.shopping) #backdrop {
+    background-size: auto 62%;
+    background-position: 84% 4.6vh;
+  }
+  #home {
+    --control: 84vw;
+    --hero: min(77vw, 35.7vh);
+  }
+  #hero {
+    bottom: max(14.25vh, calc(env(safe-area-inset-bottom) + clamp(85px, 25vw, 118px)));
+  }
+  #hero h1 {
+    margin-left: -1vw;
+  }
+  #play {
+    height: clamp(58px, 8.6vh, 17vw);
+    margin: 1.5vh 0 0 -1.7%;
+    font-size: clamp(28px, 4.35vh, 8.5vw);
+  }
+  #modeRail {
+    height: clamp(54px, 7.55vh, 16vw);
+    font-size: clamp(22px, 3.05vh, 6.6vw);
+  }
+  .bestLine {
+    margin: 2.8vh 0 2vh;
+    font-size: clamp(14px, 1.95vh, 4vw);
+  }
+  #basecamp #more {
+    font-size: clamp(12px, 4vw, 22px);
+  }
+  #basecamp #openMap {
+    font-size: clamp(15px, 5.05vw, 28px);
+  }
+  #basecamp #more kbd {
+    display: none;
+  }
+}
+@media (max-width: 770px) and (max-aspect-ratio: 11/10) {
+  body:not(.racing):not(.shopping) {
+    --head: clamp(34px, 4.6vh, 42px);
+    --gutter: 5vw;
+  }
+  body:not(.shopping) nav {
+    gap: 3vw;
+  }
+  body:not(.shopping) nav button {
+    font-size: clamp(16px, 3vw, 21px);
+  }
+  body:not(.shopping) nav button:after {
+    height: 3px;
+    bottom: -3px;
+  }
+  body:not(.racing):not(.shopping) .actions {
+    gap: 6px;
+  }
+  body:not(.racing):not(.shopping) .wallet {
+    margin-right: 0;
+  }
+  #expandBtn {
+    display: none;
+  }
+  #hero {
+    left: 7vw;
+  }
+  #basecamp #more kbd {
+    display: none;
+  }
+}
+@media (max-width: 620px) and (max-aspect-ratio: 11/10) {
+  body:not(.shopping) .brand {
+    width: 9.7vw;
+    height: 8vw;
+  }
+  body:not(.shopping) nav {
+    gap: 3.1vw;
+    margin-left: 3vw;
+    padding-left: 0;
+    border-left: 0;
+  }
+  body:not(.shopping) nav button {
+    font-size: min(4vw, 19px);
+    letter-spacing: 0.045em;
+  }
+  body:not(.shopping) nav button svg {
+    display: none;
+  }
+  body:not(.racing):not(.shopping) {
+    --head: clamp(30px, 8.65vw, 42px);
+    --gutter: 4.3vw;
+  }
+  body:not(.racing):not(.shopping) .wallet {
+    min-width: 0;
+    padding: 0 0.56em;
+    gap: 0.28em;
+  }
+  body:not(.racing):not(.shopping) .wallet b {
+    min-width: 0.75em;
+  }
+  body:not(.racing):not(.shopping) .actions {
+    gap: 1.35vw;
+  }
+  #basecamp {
+    left: 6.1vw;
+    right: 6.1vw;
+  }
+}
+@media (max-width: 370px) and (max-aspect-ratio: 11/10) {
+  body:not(.shopping) .brand {
+    display: none;
+  }
+  body:not(.shopping) nav {
+    margin: 0;
+    gap: 3.7vw;
+  }
+  body:not(.shopping) nav button {
+    font-size: 4.65vw;
+  }
+}
+@media (max-width: 620px) and (min-aspect-ratio: 7/10) and (max-aspect-ratio: 11/10) {
+  #home {
+    --control: min(69vw, 57vh);
+    --hero: min(61vw, 41vh);
+  }
+  #hero {
+    bottom: 17vh;
+  }
+  #modeRail {
+    font-size: 4vh;
+    height: 10vh;
+  }
+  #play {
+    font-size: 4.9vh;
+    height: 10.7vh;
+    margin-left: -1%;
+  }
+  .bestLine {
+    font-size: 2.6vh;
+  }
+  #basecamp #more {
+    font-size: 3.2vw;
+  }
+  #basecamp #openMap {
+    font-size: 3.9vw;
+  }
+}
+#stock .item[aria-pressed='true'],
+#stock.locker .item[aria-pressed='true'] {
+  background: linear-gradient(130deg, #405638db, #142941);
+  border-color: var(--acid);
+  box-shadow:
+    inset 0 -3px var(--tier, var(--acid)),
+    inset 0 0 0 1px var(--acid);
+}
+#stock.locker #categories button[aria-pressed='true'] {
+  border-color: var(--acid);
+}
+#subtabs button[aria-pressed='true'],
+#preferences [aria-pressed='true'],
+#training [aria-pressed='true'],
+#sunPicker [aria-pressed='true'] {
+  color: var(--acid);
+  border-color: var(--acid);
+  background: #233c43;
+}
+#preferences [aria-pressed='true'] b {
+  color: var(--acid);
+}
+@media (max-width: 620px) and (max-aspect-ratio: 11/10) {
+  body:not(.racing):not(.shopping) .wallet {
+    font-variant-numeric: tabular-nums;
+  }
+  body:not(.racing):not(.shopping) .actions {
+    flex-shrink: 0;
+  }
+  body:not(.shopping) #navigation {
+    flex: 1;
+    min-width: 0;
+  }
+  body:not(.shopping) .brand {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  body:not(.shopping) nav {
+    flex-shrink: 0;
+  }
+  #hero h1 {
+    filter: drop-shadow(0 3px 7px #02142747);
+  }
+}
+@media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 11/10) and (max-height: 760px) {
+  #hero {
+    bottom: max(18vh, calc(env(safe-area-inset-bottom) + 75px));
+  }
+  #home {
+    --hero: min(49vw, 40vh);
+    --control: min(63vw, 54vh);
+  }
+  #basecamp #openMap {
+    font-size: min(3.65vw, 3.6vh);
+  }
+  #basecamp #more {
+    font-size: min(3.1vw, 2.95vh);
+  }
+}
